@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= machine.name %> | KrishiRent</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <h1><%= machine.name %></h1>
+
+    <div class="card details">
+      <div class="photo">Photo</div>
+      <p>₹<%= machine.price %> / day</p>
+      <p>PIN: <%= machine.pin %></p>
+    </div>
+    <p><a href="/machines/<%= machine._id %>/edit">Edit</a></p>
+    <form
+      action="/machines/<%= machine._id %>/delete"
+      method="POST"
+      onsubmit="return confirm('Delete this machine?');"
+    >
+      <button>Delete</button>
+    </form>
+    <p><a href="/machines">Back to list</a></p>
+  </body>
+</html>

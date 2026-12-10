@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit Machine | KrishiRent</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Edit Machine</h1>
+  <form action="/machines/<%= machine._id %>/edit" method="POST" class="form">
+    <input name="name" value="<%= machine.name %>" required>
+    <input name="price" type="number" min="1" value="<%= machine.price %>" required>
+    <input name="pin" pattern="[0-9]{6}" value="<%= machine.pin %>" required>
+    <button>Update</button>
+  </form>
+</body>
+</html>

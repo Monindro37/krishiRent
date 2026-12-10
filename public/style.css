@@ -1,0 +1,47 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 16px;
+  background: #f4f8f2;
+}
+h1 {
+  color: #2e7d32;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+}
+.photo {
+  height: 100px;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+}
+.form input,
+.form button {
+  padding: 10px;
+  font-size: 16px;
+}
+.form button {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+.details {
+  max-width: 400px;
+}

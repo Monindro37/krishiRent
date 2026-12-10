@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machines | KrishiRent</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Machine List</h1>
+    <p><a href="/machines/new">+ Add Machine</a></p>
+  <div class="grid">
+    <% machines.forEach(machine => { %>
+      <div class="card">
+        <div class="photo">Photo</div>
+        <h3><%= machine.name %></h3>
+        <p>₹<%= machine.price %> / day</p>
+        <p>PIN: <%= machine.pin %></p>
+        <a href="/machines/<%= machine._id %>">View</a>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>
