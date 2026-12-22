@@ -1,11 +1,28 @@
+process.loadEnvFile();   // reads .env
+const session = require("express-session");
+
+
 const express = require("express");
 const mongoose = require("mongoose");
 const Machine = require("./models/Machine");
 const app = express();
+const authRoutes = require("./routes/auth");
 
 app.set("view engine", "ejs");
 app.use(express.static("public"));
 app.use(express.urlencoded({extended:true}));
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, sameSite: "lax" }
+}));
+
+app.use((req, res, next) => {
+  res.locals.user = req.session.user;   // pages can read the logged-in user
+  next();
+});
+app.use(authRoutes);
 
 app.get("/", (req, res) => {
   res.render("home");

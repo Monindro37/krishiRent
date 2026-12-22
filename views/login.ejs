@@ -1,0 +1,9 @@
+<link rel="stylesheet" href="/style.css">
+<h1>Log In</h1>
+<% if (error) { %><p><%= error %></p><% } %>
+<form action="/login" method="POST" class="form">
+  <input name="phone" placeholder="Phone" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Log In</button>
+</form>
+<a href="/signup">New here? Sign up</a>

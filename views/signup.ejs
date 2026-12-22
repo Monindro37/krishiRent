@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="/style.css">
+<h1>Sign Up</h1>
+<% if (error) { %><p><%= error %></p><% } %>
+<form action="/signup" method="POST" class="form">
+  <input name="name" placeholder="Name" required>
+  <input name="phone" pattern="[0-9]{10}" placeholder="10-digit phone" required>
+  <input name="password" type="password" minlength="8" placeholder="Password" required>
+  <select name="role">
+    <option value="farmer">Farmer</option>
+    <option value="owner">Machine owner</option>
+  </select>
+  <button>Sign Up</button>
+</form>
+<a href="/login">Already registered? Log in</a>
