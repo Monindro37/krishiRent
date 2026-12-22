@@ -9,14 +9,15 @@
 <body>
     <% if (user) { %>
     <p>Hello, <%= user.name %> (<%= user.role %>)</p>
+    <% if (user.role === "farmer") { %><a href="/bookings">My bookings</a><% } %>
     <form action="/logout" method="POST"><button>Logout</button></form>
   <% } else { %>
     <p><a href="/login">Log in</a> | <a href="/signup">Sign up</a></p>
   <% } %>
   <h1>Machine List</h1>
     <% if (user && user.role === "owner") { %>
-  <p><a href="/machines/new">+ Add Machine</a></p>
-<% } %>
+       <p><a href="/machines/new">+ Add Machine</a></p>
+    <% } %>
   <div class="grid">
     <% machines.forEach(machine => { %>
       <div class="card">

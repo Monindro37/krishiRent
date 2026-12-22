@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Bookings | KrishiRent</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>My Bookings</h1>
+  <p><a href="/machines">Back to machines</a></p>
+
+  <% if (bookings.length === 0) { %>
+    <p>No bookings yet.</p>
+  <% } %>
+
+  <div class="grid">
+    <% bookings.forEach(b => { %>
+      <div class="card">
+        <h3><%= b.machine ? b.machine.name : "Machine removed" %></h3>
+        <p><%= b.startDate.toISOString().slice(0, 10) %> to <%= b.endDate.toISOString().slice(0, 10) %></p>
+        <p><%= b.days %> day(s): ₹<%= b.totalPrice %></p>
+        <p>Status: <strong><%= b.status %></strong></p>
+      </div>
+    <% }) %>
+  </div>
+</body>
+</html>

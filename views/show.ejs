@@ -12,16 +12,29 @@
     <div class="card details">
       <div class="photo">Photo</div>
       <p>₹<%= machine.price %> / day</p>
+      <% if (machine.owner) { %><p>Owner: <%= machine.owner.name %></p><% } %>
       <p>PIN: <%= machine.pin %></p>
     </div>
-    <p><a href="/machines/<%= machine._id %>/edit">Edit</a></p>
-    <form
-      action="/machines/<%= machine._id %>/delete"
-      method="POST"
-      onsubmit="return confirm('Delete this machine?');"
-    >
-      <button>Delete</button>
+    <% if (user && machine.owner && user.id === machine.owner._id.toString()) { %>
+        <p><a href="/machines/<%= machine._id %>/edit">Edit</a></p>
+        <form
+          action="/machines/<%= machine._id %>/delete"
+          method="POST"
+          onsubmit="return confirm('Delete this machine?');"
+        >
+          <button>Delete</button>
+    <% } %>
     </form>
+    <% if (user && user.role === "farmer") { %>
+  <h3>Book this machine</h3>
+  <form action="/machines/<%= machine._id %>/book" method="POST" class="form">
+    <label>From <input name="startDate" type="date" required></label>
+    <label>To <input name="endDate" type="date" required></label>
+    <button>Send booking request</button>
+  </form>
+  <% } else if (!user) { %>
+    <p><a href="/login">Log in as a farmer</a> to book this machine.</p>
+  <% } %>
     <p><a href="/machines">Back to list</a></p>
   </body>
 </html>
